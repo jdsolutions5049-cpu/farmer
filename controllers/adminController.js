@@ -27,7 +27,8 @@ exports.renderLogin = (req, res) => {
 
 exports.login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const { password } = req.body;
 
     const admin = await Admin.findOne({ email });
     if (!admin || !admin.isActive) {
