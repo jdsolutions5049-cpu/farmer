@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="<%= lang || 'en' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= __('signup') %> | JD Mart</title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.png">
+  <link rel="stylesheet" href="/css/style.css?v=1.1">
+  <style>
+    .auth-wrapper {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f8f6ef;
+    }
+    .auth-brand {
+      background: linear-gradient(145deg, #1c8d34 0%, #0d3a16 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-brand::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+      top: -100px; right: -100px;
+    }
+    .auth-brand::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+      bottom: -80px; left: -80px;
+    }
+    .auth-brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 48px;
+      z-index: 1;
+    }
+    .auth-brand-logo img { height: 56px; }
+    .auth-brand-logo span { font-size: 32px; font-weight: 900; letter-spacing: -1px; }
+    .auth-brand-logo span em { color: #96b406; font-style: normal; }
+    .auth-brand h2 {
+      font-size: clamp(24px, 2.5vw, 34px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      z-index: 1;
+      text-align: center;
+    }
+    .auth-brand p {
+      font-size: 16px;
+      opacity: 0.85;
+      line-height: 1.7;
+      text-align: center;
+      max-width: 340px;
+      z-index: 1;
+    }
+    .auth-brand-steps {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 1;
+      width: 100%;
+      max-width: 340px;
+    }
+    .auth-brand-step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.1);
+      padding: 14px 18px;
+      border-radius: 14px;
+    }
+    .auth-brand-step-num {
+      width: 36px; height: 36px;
+      background: #96b406;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 16px; flex-shrink: 0;
+    }
+    .auth-brand-step div strong { display: block; font-size: 14px; font-weight: 700; }
+    .auth-brand-step div span { font-size: 12px; opacity: 0.8; }
+
+    .auth-form-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      overflow-y: auto;
+    }
+    .auth-card { width: 100%; max-width: 420px; }
+    .auth-card-header { text-align: center; margin-bottom: 32px; }
+    .auth-card-header h2 { font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+    .auth-card-header p { color: #64748b; font-size: 15px; }
+    .auth-form-group { margin-bottom: 18px; }
+    .auth-form-group label { display: block; font-weight: 600; font-size: 14px; color: #334155; margin-bottom: 8px; }
+    .auth-form-group input,
+    .auth-form-group select {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 15px;
+      background: white;
+      color: #0f172a;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+    .auth-form-group input:focus,
+    .auth-form-group select:focus {
+      outline: none;
+      border-color: #1c8d34;
+      box-shadow: 0 0 0 4px rgba(28,141,52,0.1);
+    }
+    .auth-submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #1c8d34, #0d3a16);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 8px;
+    }
+    .auth-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(28,141,52,0.35);
+    }
+    .auth-submit-btn:disabled { opacity: 0.7; transform: none; cursor: not-allowed; }
+    .auth-footer-link { text-align: center; margin-top: 20px; font-size: 14px; color: #64748b; }
+    .auth-footer-link a { color: #1c8d34; font-weight: 700; text-decoration: none; }
+    .auth-footer-link a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+      .auth-brand { padding: 32px 24px; min-height: auto; }
+      .auth-brand-logo { margin-bottom: 20px; }
+      .auth-brand-logo img { height: 40px; }
+      .auth-brand-logo span { font-size: 24px; }
+      .auth-brand h2 { font-size: 20px; margin-bottom: 8px; }
+      .auth-brand p { font-size: 14px; }
+      .auth-brand-steps { margin-top: 20px; gap: 10px; }
+      .auth-brand-step { padding: 10px 14px; }
+      .auth-form-side { padding: 32px 20px; }
+      .auth-card-header { margin-bottom: 24px; }
+      .auth-card-header h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <!-- LEFT: Brand Panel -->
+  <div class="auth-brand">
+    <div class="auth-brand-logo">
+      <img src="/images/logo.png" alt="JD Mart">
+      <span>JD <em>Mart</em></span>
+    </div>
+    <h2><%= lang === 'mr' ? 'नोंदणी करा आणि सुरुवात करा' : 'Register & Get Started' %></h2>
+    <p><%= lang === 'mr' ? 'फक्त काही मिनिटांत नोंदणी करा आणि बाजार भाव, हवामान माहिती मिळवा.' : 'Register in minutes and get access to market prices, weather insights and pickup service.' %></p>
+    <div class="auth-brand-steps">
+      <div class="auth-brand-step">
+        <div class="auth-brand-step-num">1</div>
+        <div>
+          <strong><%= lang === 'mr' ? 'माहिती भरा' : 'Fill Details' %></strong>
+          <span><%= lang === 'mr' ? 'नाव, मोबाईल आणि जिल्हा' : 'Name, mobile and location' %></span>
+        </div>
+      </div>
+      <div class="auth-brand-step">
+        <div class="auth-brand-step-num">2</div>
+        <div>
+          <strong><%= lang === 'mr' ? 'OTP तपासा' : 'Verify OTP' %></strong>
+          <span><%= lang === 'mr' ? 'मोबाईलवर OTP येईल' : 'OTP sent to your mobile' %></span>
+        </div>
+      </div>
+      <div class="auth-brand-step">
+        <div class="auth-brand-step-num">3</div>
+        <div>
+          <strong><%= lang === 'mr' ? 'डॅशबोर्ड वापरा' : 'Use Dashboard' %></strong>
+          <span><%= lang === 'mr' ? 'भाव पहा आणि विक्री करा' : 'View prices and sell crops' %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Form Panel -->
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h2><%= __('signup') %></h2>
+        <p><%= lang === 'mr' ? 'आधीच खाते आहे?' : 'Already have an account?' %> <a href="/auth/login"><%= __('login') %></a></p>
+      </div>
+
+      <form id="signupForm" action="javascript:void(0)" onsubmit="return false;">
+        <div class="auth-form-group">
+          <label><%= __('name') %></label>
+          <input type="text" id="name" placeholder="<%= __('name_placeholder') %>" required>
+        </div>
+
+        <input type="hidden" id="role" value="farmer">
+
+        <div class="auth-form-group">
+          <label><%= __('mobile') %></label>
+          <input type="text" id="mobile" required placeholder="10 digits" maxlength="10">
+        </div>
+
+        <div class="auth-form-group">
+          <label><%= __('location') %></label>
+          <input type="text" id="location" placeholder="<%= __('location') %>">
+        </div>
+
+        <div class="auth-form-group">
+          <label><%= __('password') %></label>
+          <input type="password" id="password" minlength="6" required placeholder="<%= __('password_placeholder') %>">
+        </div>
+        <div class="auth-form-group">
+          <label><%= __('retype_password') %></label>
+          <input type="password" id="confirmPassword" minlength="6" required placeholder="<%= __('retype_password_placeholder') %>">
+        </div>
+
+        <button type="button" id="signupSendOtpBtn" class="auth-submit-btn"><%= __('signup_button') %></button>
+      </form>
+
+      <div class="auth-footer-link">
+        <a href="/change-language/en">English</a> &nbsp;|&nbsp;
+        <a href="/change-language/mr">मराठी</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var m = params.get("mobile"); if (m) document.getElementById("mobile").value = m;
+      var r = params.get("role"); if (r === "farmer") document.getElementById("role").value = r;
+      var n = params.get("name"); if (n) document.getElementById("name").value = decodeURIComponent(n);
+      var l = params.get("location"); if (l) document.getElementById("location").value = decodeURIComponent(l);
+    } catch (e) {}
+
+    var btn = document.getElementById("signupSendOtpBtn");
+    if (!btn) return;
+    btn.onclick = function() {
+      var name = (document.getElementById("name").value || "").trim();
+      var role = document.getElementById("role").value;
+      var mobile = (document.getElementById("mobile").value || "").trim();
+      var location = (document.getElementById("location").value || "").trim();
+      var password = document.getElementById("password").value;
+      var confirmPassword = document.getElementById("confirmPassword").value;
+      if (!/^[0-9]{10}$/.test(mobile)) { alert("Enter a valid 10-digit mobile number."); return; }
+      if (password.length < 6) { alert("Password must be at least 6 characters."); return; }
+      if (password !== confirmPassword) { alert("Passwords do not match."); return; }
+      sessionStorage.setItem("signupPassword", password);
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+      fetch("/auth/register-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mobile, name, location, password })
+      })
+      .then(function(res) { return res.json().then(function(data) { return { res, data }; }).catch(function() { return { res, data: {} }; }); })
+      .then(function(r) {
+        if (r.res.ok && r.data && r.data.redirectUrl) {
+          window.location.href = r.data.redirectUrl;
+        } else {
+          alert(r.data.message || "Failed to send OTP");
+        }
+      })
+      .catch(function(err) { alert("Error: " + (err && err.message ? err.message : "Check server.")); })
+      .finally(function() { btn.disabled = false; btn.textContent = "<%= __('signup_button') %>"; });
+    };
+  })();
+</script>
+<%- include('../partials/footer') %>
+</body>
+</html>

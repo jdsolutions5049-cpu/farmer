@@ -1,0 +1,15 @@
+<% if (flash && flash.message) { %>
+  <div class="page-flash page-flash--<%= flash.type || 'error' %>" role="alert" aria-live="polite">
+    <span class="page-flash__text">
+      <%= flash.key && __(flash.key) !== flash.key ? __(flash.key) : flash.message %>
+    </span>
+    <button
+      type="button"
+      class="page-flash__close"
+      aria-label="Dismiss message"
+      onclick="this.closest('.page-flash').remove()"
+    >
+      &times;
+    </button>
+  </div>
+<% } %>

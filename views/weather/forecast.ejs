@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="<%= typeof currentLang !== 'undefined' ? currentLang : 'en' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= __('weather_forecast') %> | JD Mart</title>
+  <link rel="icon" type="images/x-icon" href="/images/logo.png">
+  <link rel="stylesheet" href="/css/style.css?v=1.8">
+</head>
+<body class="<%= typeof currentLang !== 'undefined' && currentLang === 'mr' ? 'lang-mr' : 'lang-en' %>">
+
+<%- include('../partials/navbar', { user, currentPage: 'weather' }) %>
+
+<main class="weather-page">
+  <section class="container weather-shell">
+    <div class="weather-heading">
+      <span class="weather-kicker"><%= __('weather_forecast') %></span>
+      <h1><%= askLocation ? __('weather_select_location_title') : __('weather_page_title') %></h1>
+      <% if (!askLocation) { %>
+        <p>
+          <%= __('location') %>:
+          <strong>
+            <%= lang === "mr"
+              ? (locationLabels.districts[location.district] || location.district)
+              : location.district %>
+          </strong>
+        </p>
+      <% } %>
+    </div>
+
+    <% if (!askLocation) { %>
+      <form action="/weather-forecast" method="GET" class="weather-switcher">
+        <select name="district" aria-label="<%= __('select_district') %>" required>
+          <% districtOptions.forEach(district => { %>
+            <option value="<%= district %>" <%= district === location.district ? 'selected' : '' %>>
+              <%= lang === "mr" ? (locationLabels.districts[district] || district) : district %>
+            </option>
+          <% }) %>
+        </select>
+        <button type="submit" class="btn-green weather-switcher-submit"><%= __('show_weather') %></button>
+      </form>
+    <% } %>
+
+    <% if (askLocation) { %>
+      <section class="weather-location-card">
+        <div class="weather-big-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21s7-5.2 7-11a7 7 0 0 0-14 0c0 5.8 7 11 7 11Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+        </div>
+        <form action="/weather-forecast" method="GET" class="weather-location-form">
+          <label for="weatherDistrict"><%= __('select_district') %></label>
+          <select id="weatherDistrict" name="district" required>
+            <% districtOptions.forEach(district => { %>
+              <option value="<%= district %>" <%= district === location.district ? 'selected' : '' %>>
+                <%= lang === "mr" ? (locationLabels.districts[district] || district) : district %>
+              </option>
+            <% }) %>
+          </select>
+          <button type="submit" class="btn-green weather-location-submit">
+            <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+            <%= __('show_weather') %>
+          </button>
+        </form>
+      </section>
+    <% } else if (weather) { %>
+      <section class="weather-today-card">
+        <div class="weather-big-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 14a4 4 0 0 1 4-4 5 5 0 0 1 9 3 3 3 0 0 1-.5 6H7a3 3 0 0 1-1-5Z" />
+            <path d="M14 4v2M18.5 5.5 17 7M21 10h-2" />
+          </svg>
+        </div>
+        <div>
+          <span class="weather-card-label"><%= __('today_weather') %></span>
+          <h2><%= Math.round(weather.current.temperature) %>°C</h2>
+          <p><%= __('weather_condition') %>: <strong><%= weather.current.conditionLabel %></strong></p>
+          <p><%= __('rain_status') %>: <strong><%= weather.current.rainfallLabel %></strong></p>
+        </div>
+      </section>
+
+      <section class="weather-next-section">
+        <h2><%= __('next_days_weather_title') %></h2>
+        <div class="weather-day-grid">
+          <% nextDays.forEach(day => { %>
+            <article class="weather-day-card">
+              <div class="weather-day-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6 14a4 4 0 0 1 4-4 5 5 0 0 1 9 3 3 3 0 0 1-.5 6H7a3 3 0 0 1-1-5Z" />
+                  <path d="M9 20v2M13 20v2" />
+                </svg>
+              </div>
+              <h3><%= day.dayLabel %></h3>
+              <strong><%= Math.round(day.temp) %>°C</strong>
+              <span><%= day.conditionLabel %></span>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+
+      <% if (cropWeatherAdvice) { %>
+        <section class="weather-crop-section">
+          <div class="weather-crop-summary">
+            <div>
+              <span class="weather-card-label"><%= __('weather_crop_advice_label') %></span>
+              <h2><%= cropWeatherAdvice.title %></h2>
+              <p><%= cropWeatherAdvice.cropImpact %></p>
+            </div>
+            <span class="weather-priority weather-priority-<%= cropWeatherAdvice.priority.toLowerCase() %>">
+              <%= cropWeatherAdvice.priority %>
+            </span>
+          </div>
+
+          <div class="weather-advice-grid">
+            <article class="weather-advice-card">
+              <h3><%= __('weather_what_happens_label') %></h3>
+              <p><%= cropWeatherAdvice.cropImpact %></p>
+            </article>
+            <article class="weather-advice-card">
+              <h3><%= __('weather_selling_suggestion_label') %></h3>
+              <p><%= cropWeatherAdvice.sellAdvice %></p>
+            </article>
+            <article class="weather-advice-card">
+              <h3><%= __('weather_market_signal_label') %></h3>
+              <p><%= cropWeatherAdvice.marketSignal %></p>
+            </article>
+          </div>
+        </section>
+      <% } %>
+    <% } else { %>
+      <section class="weather-empty-card">
+        <div class="weather-big-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 14a4 4 0 0 1 4-4 5 5 0 0 1 9 3 3 3 0 0 1-.5 6H7a3 3 0 0 1-1-5Z" />
+            <path d="M8 21 20 4" />
+          </svg>
+        </div>
+        <h2><%= __('weather_not_available') %></h2>
+      </section>
+    <% } %>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>

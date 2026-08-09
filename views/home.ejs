@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="<%= typeof currentLang !== 'undefined' ? currentLang : 'en' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= __('appName') %></title>
+  <link rel="icon" type="images/x-icon" href="/images/logo.png">
+  <link rel="stylesheet" href="/css/style.css?v=1.8">
+</head>
+<body class="<%= typeof currentLang !== 'undefined' && currentLang === 'mr' ? 'lang-mr' : 'lang-en' %>">
+
+<%- include('partials/navbar') %>
+
+<main class="home-page">
+  <section class="hero home-hero">
+    <div class="container home-hero-frame">
+      <div class="home-hero-media">
+        <img
+          src="<%= encodeURI('/images/hero.jpeg') %>"
+          alt="<%= __('home_hero_image_alt') %>"
+          class="home-hero-image"
+          loading="eager"
+          decoding="async"
+        >
+        <div class="home-hero-overlay" aria-hidden="true"></div>
+        <div class="home-hero-copy">
+          <span class="home-hero-kicker"><%= __('home_kicker') %></span>
+          <h1><%= __('hero_title') %></h1>
+          <p><%= __('hero_description') %></p>
+          <div class="home-hero-actions">
+            <a href="/auth/login" class="btn-green home-hero-btn">
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+              <%= __('hero_cta') %>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container home-benefits">
+    <div class="home-benefit-grid">
+      <article class="home-benefit-card">
+        <div class="home-benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="home-icon-svg" aria-hidden="true">
+            <path d="M6 5h12M6 9h12M8 5c4 0 7 2 7 6s-3 6-7 6l7 4M8 13h9" />
+          </svg>
+        </div>
+        <h3><%= __('feature_price_title') %></h3>
+        <p><%= __('feature_price_desc') %></p>
+        <span class="home-card-leaf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z" /><path d="M4 20c4-5 8-8 14-10" /></svg></span>
+      </article>
+
+      <article class="home-benefit-card">
+        <div class="home-benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="home-icon-svg" aria-hidden="true">
+            <path d="M6 14a4 4 0 0 1 4-4 5 5 0 0 1 9 3 3 3 0 0 1-.5 6H7a3 3 0 0 1-1-5Z" />
+            <path d="M14 4v2M18.5 5.5 17 7M21 10h-2M9 20v2M13 20v2" />
+          </svg>
+        </div>
+        <h3><%= __('feature_insight_title') %></h3>
+        <p><%= __('feature_insight_desc') %></p>
+        <span class="home-card-leaf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z" /><path d="M4 20c4-5 8-8 14-10" /></svg></span>
+      </article>
+
+      <article class="home-benefit-card">
+        <div class="home-benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="home-icon-svg" aria-hidden="true">
+            <path d="M3 7h11v9H3Z" />
+            <path d="M14 10h4l3 3v3h-7Z" />
+            <path d="M6.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+            <path d="M2 12h4" />
+          </svg>
+        </div>
+        <h3><%= __('feature_pickup_title') %></h3>
+        <p><%= __('feature_pickup_desc') %></p>
+        <span class="home-card-leaf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z" /><path d="M4 20c4-5 8-8 14-10" /></svg></span>
+      </article>
+    </div>
+  </section>
+
+  <section class="container home-trust-strip">
+    <div class="home-trust-card">
+      <div class="home-trust-item">
+        <span class="home-trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z" /><path d="m8.5 12 2.2 2.2L15.8 9" /></svg>
+        </span>
+        <div>
+          <strong><%= __('home_trust_network_title') %></strong>
+          <span><%= __('home_trust_network_desc') %></span>
+        </div>
+      </div>
+      <div class="home-trust-item">
+        <span class="home-trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19h16" /><path d="M6 16l4-4 3 3 5-7" /><path d="M15 8h3v3" /></svg>
+        </span>
+        <div>
+          <strong><%= __('home_trust_market_title') %></strong>
+          <span><%= __('home_trust_market_desc') %></span>
+        </div>
+      </div>
+      <div class="home-trust-item">
+        <span class="home-trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0" /><path d="M4 13v4a2 2 0 0 0 2 2h2v-6H6a2 2 0 0 0-2 2ZM20 13v4a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 2Z" /><path d="M16 19c0 1.2-1.8 2-4 2" /></svg>
+        </span>
+        <div>
+          <strong><%= __('home_trust_support_title') %></strong>
+          <span><%= __('home_trust_support_desc') %></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container home-steps">
+    <div class="home-section-heading">
+      <span class="home-section-kicker">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z" /><path d="M4 20c4-5 8-8 14-10" /></svg>
+      </span>
+      <h2><%= __('home_steps_title') %></h2>
+      <span class="home-section-kicker">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z" /><path d="M4 20c4-5 8-8 14-10" /></svg>
+      </span>
+    </div>
+
+    <div class="home-step-grid">
+      <article class="home-step-card">
+        <div class="home-step-media">
+          <span class="home-step-number">01</span>
+          <img src="<%= encodeURI('/images/1st-card.jpg') %>" alt="<%= __('home_step_1_image_alt') %>" loading="lazy" decoding="async">
+        </div>
+        <div class="home-step-body">
+          <h3><%= __('home_step_1_title') %></h3>
+          <p><%= __('home_step_1_desc') %></p>
+        </div>
+      </article>
+
+      <article class="home-step-card">
+        <div class="home-step-media">
+          <span class="home-step-number">02</span>
+          <img src="<%= encodeURI('/images/hero image.jpg') %>" alt="<%= __('home_step_2_image_alt') %>" loading="lazy" decoding="async">
+        </div>
+        <div class="home-step-body">
+          <h3><%= __('home_step_2_title') %></h3>
+          <p><%= __('home_step_2_desc') %></p>
+        </div>
+      </article>
+
+      <article class="home-step-card">
+        <div class="home-step-media">
+          <span class="home-step-number">03</span>
+          <img src="<%= encodeURI('/images/3rdcard.jpg') %>" alt="<%= __('home_step_3_image_alt') %>" loading="lazy" decoding="async">
+        </div>
+        <div class="home-step-body">
+          <h3><%= __('home_step_3_title') %></h3>
+          <p><%= __('home_step_3_desc') %></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="container home-about">
+    <div class="home-about-grid">
+      <div class="home-about-copy">
+        <span class="home-section-kicker home-about-kicker">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z" /><path d="M4 20c4-5 8-8 14-10" /></svg>
+          <%= __('about_us') %>
+        </span>
+        <h2><%= __('home_about_title') %></h2>
+        <p><%= __('home_about_desc') %></p>
+
+        <div class="home-about-points">
+          <div class="home-about-point">
+            <span class="home-about-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 5h12M6 9h12M8 5c4 0 7 2 7 6s-3 6-7 6l7 4M8 13h9" /></svg>
+            </span>
+            <div>
+              <strong><%= __('home_about_point_1_title') %></strong>
+              <span><%= __('home_about_point_1_desc') %></span>
+            </div>
+          </div>
+          <div class="home-about-point">
+            <span class="home-about-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18" /><path d="M7 8c0 3 2 5 5 5 0-3-2-5-5-5Z" /><path d="M17 8c0 3-2 5-5 5 0-3 2-5 5-5Z" /></svg>
+            </span>
+            <div>
+              <strong><%= __('home_about_point_2_title') %></strong>
+              <span><%= __('home_about_point_2_desc') %></span>
+            </div>
+          </div>
+          <div class="home-about-point">
+            <span class="home-about-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0" /><path d="M4 13v4a2 2 0 0 0 2 2h2v-6H6a2 2 0 0 0-2 2ZM20 13v4a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 2Z" /></svg>
+            </span>
+            <div>
+              <strong><%= __('home_about_point_3_title') %></strong>
+              <span><%= __('home_about_point_3_desc') %></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-about-card">
+        <div class="home-about-visual">
+          <img src="<%= encodeURI('/images/hero image.jpg') %>" alt="<%= __('home_about_image_alt') %>" loading="lazy" decoding="async">
+        </div>
+        <div class="home-about-stats">
+          <div>
+            <strong>24/7</strong>
+            <span><%= __('home_stat_info') %></span>
+          </div>
+          <div>
+            <strong>1</strong>
+            <span><%= __('home_stat_platform') %></span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span><%= __('home_stat_farmer_focused') %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container home-schemes">
+    <a
+      class="home-trust-item home-schemes-link"
+      href="https://services.india.gov.in/service/detail/major-schemes-for-farmers-1"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="<%= __('home_schemes_aria') %>"
+    >
+      <span class="home-trust-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 10h16" /><path d="M6 10v8M10 10v8M14 10v8M18 10v8" /><path d="M3 18h18M5 21h14" /><path d="M12 3 4 7h16Z" /></svg>
+      </span>
+      <div>
+        <strong><%= __('home_schemes_title') %></strong>
+        <span><%= __('home_schemes_desc') %></span>
+      </div>
+    </a>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>

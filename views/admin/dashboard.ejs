@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Command Center | JD Mart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1a1a2e;
+      --bg-panel: #16213e;
+      --text-main: #e0e0e0;
+      --accent: #e94560;
+      --success: #0f3460;
+    }
+    body {
+      background-color: #f4f6f9;
+      color: #333;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .sidebar {
+      background-color: var(--bg-dark);
+      color: #fff;
+      min-height: 100vh;
+      padding-top: 20px;
+    }
+    .sidebar a {
+      color: #a0a0a0;
+      padding: 15px 20px;
+      display: block;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background-color: var(--bg-panel);
+      color: #fff;
+      border-left: 4px solid var(--accent);
+    }
+    .main-content {
+      padding: 30px;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
+    }
+    .card-title {
+      color: #666;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--bg-dark);
+    }
+    .panel-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+    .panel-header {
+      background: var(--bg-panel);
+      color: #fff;
+      padding: 15px 20px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .table th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+      color: #555;
+    }
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-REQUESTED { background: #ffeeba; color: #856404; }
+    .badge-APPROVED { background: #d1ecf1; color: #0c5460; }
+    .badge-PICKED { background: #d4edda; color: #155724; }
+    .badge-PAID { background: #c3e6cb; color: #155724; }
+    .badge-REJECTED { background: #f8d7da; color: #721c24; }
+    .request-status-detail {
+      min-width: 190px;
+    }
+    .request-status-detail .status-badge {
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .request-status-detail p {
+      margin: 0;
+      color: #4b5563;
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    
+    .nav-tabs .nav-link {
+      color: #555;
+    }
+    .nav-tabs .nav-link.active {
+      font-weight: 600;
+      color: var(--bg-dark);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+    
+    <!-- SIDEBAR -->
+    <div class="col-md-2 sidebar d-none d-md-block">
+      <h4 class="text-center mb-4">JD ADMIN</h4>
+      <a href="#overview" class="active" data-bs-toggle="tab" data-bs-target="#overview">Dashboard</a>
+      <a href="#farmers" data-bs-toggle="tab" data-bs-target="#farmers">Farmer Control</a>
+      <a href="#inventory" data-bs-toggle="tab" data-bs-target="#inventory">Inventory & Stock</a>
+      <a href="#crops" data-bs-toggle="tab" data-bs-target="#crops">Crop Management</a>
+      <a href="#prices" data-bs-toggle="tab" data-bs-target="#prices">Price Control</a>
+      <a href="#reports" data-bs-toggle="tab" data-bs-target="#reports">Reports & Analytics</a>
+      <a href="#users" data-bs-toggle="tab" data-bs-target="#users">User Management</a>
+      <a href="#alerts" data-bs-toggle="tab" data-bs-target="#alerts">Weather & Alerts</a>
+      <a href="#logs" data-bs-toggle="tab" data-bs-target="#logs">System Logs</a>
+      <div style="margin-top: 50px; border-top: 1px solid #333;">
+        <a href="/admin/logout" class="text-danger">Logout</a>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="col-md-10 main-content tab-content">
+      
+      <!-- ================= SECTION 1: OVERVIEW ================= -->
+      <div class="tab-pane fade show active" id="overview">
+        <h3 class="mb-4">System Overview</h3>
+        
+        <div class="row mb-4">
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="card-title">Total Farmers</div>
+              <div class="stat-value"><%= stats.totalFarmers %></div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card" style="border-color: #ffc107;">
+              <div class="card-title">Pending Requests</div>
+              <div class="stat-value"><%= stats.pendingSellRequests %></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="panel-card">
+              <div class="panel-header">Recent Sell Requests</div>
+              <div class="p-0">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>Farmer</th>
+                      <th>Crop</th>
+                      <th>Qty</th>
+                      <th>Pickup</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% recentSellRequests.slice(0,5).forEach(req => { %>
+                      <tr>
+                        <td><%= req.farmerName || '-' %></td>
+                        <td><%= req.crop %></td>
+                        <td><%= req.quantity %> Kg</td>
+                        <td><small><%= req.pickupAddress && req.pickupAddress.addressLine ? req.pickupAddress.addressLine : (req.district || '-') %></small></td>
+                        <td><span class="status-badge badge-<%= req.status %>"><%= req.status %></span></td>
+                      </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="panel-card">
+              <div class="panel-header">Inventory Status (Top Crops)</div>
+              <div class="p-3">
+                <% (inventoryEntries || Object.entries(inventory)).slice(0,5).forEach(([crop, qty]) => { %>
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span><%= crop %></span>
+                    <span class="fw-bold"><%= qty %> Kg</span>
+                  </div>
+                  <div class="progress mb-3" style="height: 6px;">
+                    <div class="progress-bar bg-success" style="width: <%= Math.min(qty, 100) %>%"></div>
+                  </div>
+                <% }) %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= SECTION 2: FARMER CONTROL ================= -->
+      <div class="tab-pane fade" id="farmers">
+        <h3 class="mb-4">Farmer Control Panel</h3>
+
+        <!-- Farmers List -->
+        <div class="panel-card mb-4">
+          <div class="panel-header">Registered Farmers</div>
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Location</th>
+                  <th>Joined Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if(typeof allFarmers !== 'undefined' && allFarmers.length > 0) { %>
+                  <% allFarmers.forEach(farmer => { %>
+                    <tr>
+                      <td><%= farmer.name || 'N/A' %></td>
+                      <td><%= farmer.mobile %></td>
+                      <td><%= farmer.location || '-' %></td>
+                      <td><%= new Date(farmer.createdAt).toLocaleDateString() %></td>
+                      <td>
+                        <% if (farmer.isVerified) { %>
+                          <span class="badge bg-success">Verified</span>
+                        <% } else { %>
+                          <span class="badge bg-warning text-dark">Pending</span>
+                        <% } %>
+                      </td>
+                    </tr>
+                  <% }) %>
+                <% } else { %>
+                  <tr><td colspan="5" class="text-center text-muted">No farmers found</td></tr>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <span>Pending Sell Requests</span>
+            <small>Action Required</small>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Farmer</th>
+                  <th>Mobile</th>
+                  <th>Location</th>
+                  <th>Pickup Address</th>
+                  <th>Crop</th>
+                  <th>Quantity</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentSellRequests.forEach(req => {
+                  let requestStatusMessage = `${req.crop} crop sell request status is being updated.`;
+                  if (req.status === 'REQUESTED') {
+                    requestStatusMessage = `${req.crop} crop sell request has been sent by farmer. Admin approval is pending.`;
+                  } else if (req.status === 'APPROVED') {
+                    requestStatusMessage = `${req.crop} crop sell request is approved. Pickup is assigned.`;
+                  } else if (req.status === 'PICKED') {
+                    requestStatusMessage = `${req.crop} crop pickup is completed. Payment is pending.`;
+                  } else if (req.status === 'PAID') {
+                    requestStatusMessage = `${req.crop} crop sell request is completed and payment is paid.`;
+                  } else if (req.status === 'REJECTED') {
+                    requestStatusMessage = `${req.crop} crop sell request was rejected.`;
+                  }
+                %>
+                  <tr>
+                    <td><%= new Date(req.createdAt).toLocaleDateString() %></td>
+                    <td><%= req.farmerName || '-' %></td>
+                    <td><%= req.mobile || '-' %></td>
+                    <td><%= req.district %></td>
+                    <td>
+                      <% if (req.pickupAddress && req.pickupAddress.addressLine) { %>
+                        <div><%= req.pickupAddress.addressLine %></div>
+                        <small class="text-muted">
+                          <%= [
+                            req.pickupAddress.village,
+                            req.pickupAddress.taluka,
+                            req.pickupAddress.district,
+                            req.pickupAddress.pincode
+                          ].filter(Boolean).join(', ') %>
+                        </small>
+                        <% if (req.pickupAddress.latitude && req.pickupAddress.longitude) { %>
+                          <div>
+                            <a href="https://www.google.com/maps?q=<%= req.pickupAddress.latitude %>,<%= req.pickupAddress.longitude %>" target="_blank" rel="noopener">Map</a>
+                          </div>
+                        <% } %>
+                      <% } else { %>
+                        <span class="text-muted">-</span>
+                      <% } %>
+                    </td>
+                    <td><%= req.crop %></td>
+                    <td><%= req.quantity %> Kg</td>
+                    <td>
+                      <div class="request-status-detail">
+                        <span class="status-badge badge-<%= req.status %>"><%= req.status %></span>
+                        <p><%= requestStatusMessage %></p>
+                      </div>
+                    </td>
+                    <td>
+                      <% if (req.status === 'REQUESTED') { %>
+                        <button class="btn btn-sm btn-success" onclick="updateStatus('<%= req._id %>', 'APPROVED')">Approve</button>
+                        <button class="btn btn-sm btn-danger" onclick="updateStatus('<%= req._id %>', 'REJECTED')">Reject</button>
+                      <% } else if (req.status === 'APPROVED') { %>
+                        <button class="btn btn-sm btn-info" onclick="updateStatus('<%= req._id %>', 'PICKED')">Mark Picked</button>
+                      <% } else if (req.status === 'PICKED') { %>
+                        <button class="btn btn-sm btn-warning" onclick="updateStatus('<%= req._id %>', 'PAID')">Mark Paid</button>
+                      <% } else { %>
+                        <span class="text-muted">-</span>
+                      <% } %>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- ================= SECTION 4: INVENTORY ================= -->
+      <div class="tab-pane fade" id="inventory">
+        <h3 class="mb-4">Inventory & Stock Control</h3>
+        
+        <div class="row">
+          <% Object.entries(inventory).forEach(([crop, qty]) => { %>
+            <div class="col-md-3 mb-4">
+              <div class="card h-100 shadow-sm text-center p-3">
+                <h5 class="text-secondary"><%= crop %></h5>
+                <h2 class="display-6 fw-bold <%= qty > 0 ? 'text-success' : 'text-danger' %>"><%= qty %> Kg</h2>
+                <small class="text-muted">Available Stock</small>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+
+      <!-- ================= CROP MANAGEMENT ================= -->
+      <div class="tab-pane fade" id="crops">
+        <h3 class="mb-4">Crop Management</h3>
+        <div id="cropFormMessage"></div>
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="panel-card p-4">
+              <h5 class="mb-3">Add New Crop</h5>
+              <form id="addCropForm">
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label">Crop Name *</label><input name="name" class="form-control" maxlength="80" required></div>
+                  <div class="col-md-6"><label class="form-label">Display Name</label><input name="displayName" class="form-control" maxlength="100" placeholder="Optional"></div>
+                  <div class="col-md-6"><label class="form-label">Category *</label><select name="category" class="form-select" required><option value="">Select category</option><option>Cereal</option><option>Vegetable</option><option>Fruit</option><option>Pulse</option><option>Oilseed</option><option>Spice</option><option>Other</option></select></div>
+                  <div class="col-md-6"><label class="form-label">District *</label><input name="district" class="form-control" maxlength="80" required></div>
+                  <div class="col-12"><label class="form-label">Mandi / Market *</label><input name="mandi" class="form-control" maxlength="120" required></div>
+                  <div class="col-md-4"><label class="form-label">Min Price *</label><input name="minPrice" type="number" class="form-control" min="0" step="0.01" required></div>
+                  <div class="col-md-4"><label class="form-label">Max Price *</label><input name="maxPrice" type="number" class="form-control" min="0" step="0.01" required></div>
+                  <div class="col-md-4"><label class="form-label">Mandi Price *</label><input name="modalPrice" type="number" class="form-control" min="0.01" step="0.01" required></div>
+                  <div class="col-12">
+                    <label class="form-label">Crop Image *</label><input id="cropImage" type="file" class="form-control" accept="image/jpeg,image/png,image/webp" required>
+                    <div class="form-text">JPG, PNG, or WebP; maximum 2 MB.</div>
+                    <img id="cropImagePreview" class="mt-2 rounded d-none" alt="Crop preview" style="width:120px;height:90px;object-fit:cover;">
+                  </div>
+                </div>
+                <button id="addCropButton" class="btn btn-success w-100 mt-4" type="submit">Add Crop to Dashboard</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-7"><div class="panel-card"><div class="panel-header">All Crops</div><div class="table-responsive">
+            <table class="table table-hover mb-0"><thead><tr><th>Image</th><th>Crop</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead><tbody>
+              <% const managedCropList = typeof managedCrops !== 'undefined' ? managedCrops : (typeof customCrops !== 'undefined' ? customCrops : []); %>
+              <% if (managedCropList.length) { managedCropList.forEach(crop => { const cropData = encodeURIComponent(JSON.stringify({ key: crop.key || crop.name, name: crop.name, displayName: crop.displayName || crop.name, category: crop.category, image: crop.image, district: crop.price?.district || '', mandi: crop.price?.mandi || '', minPrice: crop.price?.minPrice || 0, maxPrice: crop.price?.maxPrice || 0, modalPrice: crop.price?.modalPrice || 0 })); %><tr>
+                <td><img src="<%= crop.image %>" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px;"></td>
+                <td><strong><%= crop.displayName || crop.name %></strong><br><small class="text-muted"><%= crop.name %></small></td><td><%= crop.category %></td>
+                <td><%= crop.price ? `₹${crop.price.modalPrice}` : 'No price' %></td>
+                <td class="text-nowrap"><button type="button" class="btn btn-sm btn-primary" onclick="openEditCrop('<%= cropData %>')">Edit</button> <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteCrop('<%= encodeURIComponent(crop.key || crop.name) %>')">Delete</button></td>
+              </tr><% }) } else { %><tr><td colspan="5" class="text-center text-muted py-4">No crops available</td></tr><% } %>
+            </tbody></table>
+          </div></div></div>
+        </div>
+      </div>
+
+      <!-- ================= SECTION 5: PRICE CONTROL ================= -->
+      <div class="tab-pane fade" id="prices">
+        <h3 class="mb-4">Price & Prediction Control</h3>
+        <div class="panel-card">
+          <div class="panel-header">Market Prices</div>
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Crop</th>
+                <th>District</th>
+                <th>Price (₹/Kg)</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (prices && prices.length > 0) { %>
+                <% prices.forEach(price => { %>
+                  <tr>
+                    <td><%= price.crop %></td>
+                    <td><%= price.district %></td>
+                    <td><div class="input-group input-group-sm" style="max-width:150px;"><span class="input-group-text">₹</span><input id="price-<%= price._id %>" type="number" min="0.01" step="0.01" class="form-control" value="<%= price.price %>"></div></td>
+                    <td><%= new Date(price.date).toLocaleDateString() %></td>
+                    <td>
+                      <button class="btn btn-sm btn-primary" onclick="savePrice('<%= price._id %>')">
+                        Save Price
+                      </button>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr><td colspan="5" class="text-center text-muted">No price data available</td></tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ================= SECTION 7: REPORTS ================= -->
+      <div class="tab-pane fade" id="reports">
+        <h3 class="mb-4">Reports & Analytics</h3>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="panel-card p-4">
+              <h5>Request Summary</h5>
+              <p>Pending Sell Requests: <strong><%= stats.pendingSellRequests %></strong></p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="panel-card p-4">
+              <h5>User Growth</h5>
+              <p>Farmers: <strong><%= stats.totalFarmers %></strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= SECTION 8: USER MANAGEMENT ================= -->
+      <div class="tab-pane fade" id="users">
+        <h3 class="mb-4">User & Role Management</h3>
+        <div class="panel-card">
+          <div class="panel-header">Registered Users</div>
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Role</th>
+                <th>Verified</th>
+                <th>Joined</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentUsers.forEach(user => { %>
+                <tr>
+                  <td><%= user.name || '-' %></td>
+                  <td><%= user.mobile %></td>
+                  <td><span class="badge bg-secondary"><%= user.role %></span></td>
+                  <td>
+                    <% if (user.isVerified) { %>
+                      <span class="badge bg-success">Verified</span>
+                    <% } else { %>
+                      <span class="badge bg-warning text-dark">Pending</span>
+                    <% } %>
+                  </td>
+                  <td><%= new Date(user.createdAt).toLocaleDateString() %></td>
+                  <td>
+                    <button class="btn btn-sm <%= user.isVerified ? 'btn-danger' : 'btn-success' %>" 
+                            onclick="toggleUser('<%= user._id %>', <%= !user.isVerified %>)">
+                      <%= user.isVerified ? 'Deactivate' : 'Activate' %>
+                    </button>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ================= SECTION 6: WEATHER & ALERTS ================= -->
+      <div class="tab-pane fade" id="alerts">
+        <h3 class="mb-4">Weather & Alert Control</h3>
+
+        <div class="row">
+          <div class="col-md-4">
+            <div class="panel-card p-3">
+              <h5>Create New Alert</h5>
+              <form action="/admin/weather-alert" method="POST">
+                <div class="mb-3">
+                  <label>District</label>
+                  <select name="district" class="form-control" required>
+                    <option value="Pune">Pune</option>
+                    <option value="Nashik">Nashik</option>
+                    <option value="Nagpur">Nagpur</option>
+                    <option value="All">All Districts</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label>Type</label>
+                  <select name="alertType" class="form-control">
+                    <option value="HEATWAVE">Heatwave</option>
+                    <option value="HEAVY_RAIN">Heavy Rain</option>
+                    <option value="STORM">Storm</option>
+                    <option value="FROST">Frost</option>
+                    <option value="GENERAL">General Announcement</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label>Severity</label>
+                  <select name="severity" class="form-control">
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="HIGH">High</option>
+                    <option value="CRITICAL">Critical</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label>Message</label>
+                  <textarea name="message" class="form-control" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger w-100">Broadcast Alert</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-md-8">
+            <div class="panel-card">
+              <div class="panel-header">Active Alerts</div>
+              <table class="table mb-0">
+                <thead>
+                  <tr>
+                    <th>District</th>
+                    <th>Type</th>
+                    <th>Message</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% activeAlerts.forEach(alert => { %>
+                    <tr>
+                      <td><%= alert.district %></td>
+                      <td><span class="badge bg-warning text-dark"><%= alert.alertType %></span></td>
+                      <td><%= alert.message %></td>
+                      <td>
+                        <form action="/admin/weather-alert/<%= alert._id %>/delete" method="POST" style="display:inline;">
+                          <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                      </td>
+                    </tr>
+                  <% }) %>
+                  <% if (activeAlerts.length === 0) { %>
+                    <tr><td colspan="4" class="text-center text-muted">No active alerts</td></tr>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= SECTION 9: LOGS ================= -->
+      <div class="tab-pane fade" id="logs">
+        <h3 class="mb-4">System Audit Logs</h3>
+        <div class="panel-card">
+          <table class="table table-sm table-striped mb-0" style="font-size: 0.9rem;">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Action</th>
+                <th>User</th>
+                <th>Role</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentLogs.forEach(log => { %>
+                <tr>
+                  <td><%= new Date(log.createdAt).toLocaleString() %></td>
+                  <td><strong><%= log.action %></strong></td>
+                  <td><%= log.performedBy %></td>
+                  <td><%= log.role %></td>
+                  <td><%= log.details %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="editCropModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">Edit Crop</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <form id="editCropForm"><div class="modal-body"><div id="editCropMessage"></div><input type="hidden" name="key">
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Crop Name *</label><input name="name" class="form-control" required></div>
+      <div class="col-md-6"><label class="form-label">Display Name</label><input name="displayName" class="form-control"></div>
+      <div class="col-md-4"><label class="form-label">Category *</label><input name="category" class="form-control" required></div>
+      <div class="col-md-4"><label class="form-label">District *</label><input name="district" class="form-control" required></div>
+      <div class="col-md-4"><label class="form-label">Mandi *</label><input name="mandi" class="form-control" required></div>
+      <div class="col-md-4"><label class="form-label">Min Price *</label><input name="minPrice" type="number" min="0" step="0.01" class="form-control" required></div>
+      <div class="col-md-4"><label class="form-label">Max Price *</label><input name="maxPrice" type="number" min="0" step="0.01" class="form-control" required></div>
+      <div class="col-md-4"><label class="form-label">Mandi Price *</label><input name="modalPrice" type="number" min="0.01" step="0.01" class="form-control" required></div>
+      <div class="col-12"><label class="form-label">Replace Image (optional)</label><input id="editCropImage" type="file" class="form-control" accept="image/jpeg,image/png,image/webp"><img id="editCropPreview" class="mt-2 rounded" alt="Crop preview" style="width:120px;height:90px;object-fit:cover;"></div>
+    </div>
+  </div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button id="editCropButton" class="btn btn-primary">Save Changes</button></div></form>
+</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Handle Tabs manually if needed or rely on bootstrap
+  const triggerTabList = [].slice.call(document.querySelectorAll('.sidebar a'))
+  triggerTabList.forEach(function (triggerEl) {
+    triggerEl.addEventListener('click', function (event) {
+      event.preventDefault()
+      // Remove active from all
+      triggerTabList.forEach(l => l.classList.remove('active'));
+      // Add to current
+      this.classList.add('active');
+      
+      // Show content
+      const tabTarget = this.getAttribute('data-bs-target');
+      const tab = new bootstrap.Tab(document.querySelector(tabTarget));
+      
+      // Hide all panes
+      document.querySelectorAll('.tab-pane').forEach(p => {
+        p.classList.remove('show', 'active');
+      });
+      // Show target
+      document.querySelector(tabTarget).classList.add('show', 'active');
+    })
+  })
+  if (window.location.hash) {
+    const savedTab = document.querySelector(`.sidebar a[data-bs-target="${window.location.hash}"]`);
+    if (savedTab) savedTab.click();
+  }
+
+  async function updateStatus(id, status) {
+    if(!confirm("Are you sure you want to change status to " + status + "?")) return;
+    
+    try {
+      const res = await fetch(`/admin/sell-request/${id}/status`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ status })
+      });
+      if(res.ok) location.reload();
+      else alert("Failed to update status");
+    } catch(e) {
+      alert("Error updating status");
+    }
+  }
+
+  async function toggleUser(id, newStatus) {
+    if(!confirm("Are you sure you want to change user status?")) return;
+    try {
+      const res = await fetch(`/admin/user/${id}/toggle`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'}
+      });
+      if(res.ok) location.reload();
+      else alert("Failed to toggle user status");
+    } catch(e) {
+      alert("Error toggling user");
+    }
+  }
+
+  async function savePrice(id) {
+    const input = document.getElementById(`price-${id}`);
+    const newPrice = Number(input.value);
+    if (!Number.isFinite(newPrice) || newPrice <= 0) return alert("Enter a valid price greater than zero");
+    try {
+      const res = await fetch(`/admin/price/${id}/update`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ price: newPrice })
+      });
+      const result = await res.json();
+      if(res.ok) location.reload();
+      else alert(result.message || "Failed to update price");
+    } catch(e) {
+      alert("Error updating price");
+    }
+  }
+
+  const cropImage = document.getElementById('cropImage');
+  const cropImagePreview = document.getElementById('cropImagePreview');
+  let cropImageData = '';
+  cropImage.addEventListener('change', () => {
+    const file = cropImage.files[0];
+    cropImageData = '';
+    cropImagePreview.classList.add('d-none');
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { cropImage.value = ''; return alert('Crop image must be 2 MB or smaller'); }
+    const reader = new FileReader();
+    reader.onload = () => { cropImageData = reader.result; cropImagePreview.src = cropImageData; cropImagePreview.classList.remove('d-none'); };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('addCropForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!cropImageData) return alert('Please select a crop image');
+    const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
+    payload.imageData = cropImageData;
+    const button = document.getElementById('addCropButton');
+    button.disabled = true;
+    button.textContent = 'Adding Crop...';
+    try {
+      const res = await fetch('/admin/crop/create', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.message || 'Failed to add crop');
+      window.location.href = '/admin/dashboard?cropAdded=1#crops';
+    } catch (error) {
+      document.getElementById('cropFormMessage').innerHTML = `<div class="alert alert-danger">${error.message}</div>`;
+      button.disabled = false;
+      button.textContent = 'Add Crop to Dashboard';
+    }
+  });
+
+  const editCropModal = new bootstrap.Modal(document.getElementById('editCropModal'));
+  const editCropForm = document.getElementById('editCropForm');
+  const editCropImage = document.getElementById('editCropImage');
+  let editCropImageData = '';
+
+  function openEditCrop(encodedCrop) {
+    const crop = JSON.parse(decodeURIComponent(encodedCrop));
+    ['key', 'name', 'displayName', 'category', 'district', 'mandi', 'minPrice', 'maxPrice', 'modalPrice'].forEach(field => {
+      editCropForm.elements[field].value = crop[field] ?? '';
+    });
+    document.getElementById('editCropPreview').src = crop.image;
+    document.getElementById('editCropMessage').innerHTML = '';
+    editCropImage.value = '';
+    editCropImageData = '';
+    editCropModal.show();
+  }
+
+  editCropImage.addEventListener('change', () => {
+    const file = editCropImage.files[0];
+    editCropImageData = '';
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { editCropImage.value = ''; return alert('Crop image must be 2 MB or smaller'); }
+    const reader = new FileReader();
+    reader.onload = () => { editCropImageData = reader.result; document.getElementById('editCropPreview').src = editCropImageData; };
+    reader.readAsDataURL(file);
+  });
+
+  editCropForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const payload = Object.fromEntries(new FormData(editCropForm).entries());
+    payload.imageData = editCropImageData;
+    const button = document.getElementById('editCropButton');
+    button.disabled = true;
+    try {
+      const res = await fetch('/admin/crop/update', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.message || 'Failed to update crop');
+      window.location.href = '/admin/dashboard?cropUpdated=1#crops';
+    } catch (error) {
+      document.getElementById('editCropMessage').textContent = error.message;
+      document.getElementById('editCropMessage').className = 'alert alert-danger';
+      button.disabled = false;
+    }
+  });
+
+  async function deleteCrop(encodedKey) {
+    const key = decodeURIComponent(encodedKey);
+    if (!confirm(`Delete ${key}? Its crop prices will also be removed.`)) return;
+    try {
+      const res = await fetch('/admin/crop/delete', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ key }) });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.message || 'Failed to delete crop');
+      window.location.href = '/admin/dashboard?cropDeleted=1#crops';
+    } catch (error) { alert(error.message); }
+  }
+</script>
+
+ 
+
+</body>
+</html>

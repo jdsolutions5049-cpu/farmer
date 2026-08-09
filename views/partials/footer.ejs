@@ -1,0 +1,106 @@
+<style>
+  .home-footer {
+    width: 100%;
+    margin-top: 18px;
+    background: linear-gradient(135deg, rgba(7, 44, 15, 0.98) 0%, rgba(11, 58, 22, 0.98) 55%, rgba(21, 74, 29, 0.98) 100%);
+    color: #f8fafc;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    flex: 0 0 auto;
+  }
+
+  .home-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+
+  .home-footer p {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .home-footer span {
+    display: block;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+  }
+
+  .footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-socials a {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .footer-socials a:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #96b406 0%, #7f9905 100%);
+    border-color: transparent;
+  }
+
+  .footer-socials svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 768px) {
+    .home-footer-inner {
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+      padding-top: 26px;
+      padding-bottom: 26px;
+    }
+
+    .footer-socials {
+      justify-content: center;
+    }
+  }
+</style>
+
+<footer class="home-footer">
+  <div class="container home-footer-inner">
+    <div>
+      <p><%= __('home_footer_copyright') %></p>
+    <span><%= __('home_footer_tagline') %></span>
+      <a href="https://wa.me/918308035049?text=Hey%2C%20can%20I%20get%20more%20info%20or%20report%20an%20issue%3F" target="_blank" rel="noreferrer" style="color:#96b406;display:inline-block;margin-top:8px;"><%= __('whatsapp_support') %>: +91 83080 35049</a>
+    </div>
+
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/jdsolutions90/" target="_blank" rel="noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" /><circle cx="12" cy="12" r="3.5" /><path d="M17 7h.01" /></svg>
+      </a>
+      <a href="https://wa.me/918308035049?text=Hey%2C%20can%20I%20get%20more%20info%20or%20report%20an%20issue%3F" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" /><path d="M8.5 8.5c.4 2.1 2.3 4 4.5 4.7l1.2-1.2c.2-.2.5-.2.8-.1l1.2.6c.3.1.4.5.3.8-.3.9-1.1 1.5-2.1 1.4-3.9-.5-6.7-3.3-7.2-7.2-.1-1 .5-1.8 1.4-2.1.3-.1.7 0 .8.3l.6 1.2c.1.3.1.6-.1.8Z" /></svg>
+      </a>
+      <a href="http://jdsolutionss.com/" target="_blank" rel="noreferrer" aria-label="Website">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.3 2.4 3.5 5.4 3.5 9S14.3 18.6 12 21M12 3c-2.3 2.4-3.5 5.4-3.5 9s1.2 6.6 3.5 9" /></svg>
+      </a>
+      <a href="https://www.linkedin.com/company/jd-solutions" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v8M6 6v.01M11 18v-8M11 13c0-2 1.5-3.3 3.4-3.3 2.1 0 3.6 1.4 3.6 4.1V18" /></svg>
+      </a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="<%= lang || 'en' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= __('verifyOtp') %> | JD Mart</title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.png">
+  <link rel="stylesheet" href="/css/style.css?v=1.1">
+  <style>
+    .auth-wrapper {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f8f6ef;
+    }
+    .auth-brand {
+      background: linear-gradient(145deg, #1c8d34 0%, #0d3a16 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-brand::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+      top: -100px; right: -100px;
+    }
+    .auth-brand::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+      bottom: -80px; left: -80px;
+    }
+    .auth-brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 48px;
+      z-index: 1;
+    }
+    .auth-brand-logo img { height: 56px; }
+    .auth-brand-logo span { font-size: 32px; font-weight: 900; letter-spacing: -1px; }
+    .auth-brand-logo span em { color: #96b406; font-style: normal; }
+    .auth-brand-otp-icon {
+      width: 100px; height: 100px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      margin-bottom: 28px;
+      z-index: 1;
+    }
+    .auth-brand h2 {
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      z-index: 1;
+      text-align: center;
+    }
+    .auth-brand p {
+      font-size: 16px;
+      opacity: 0.85;
+      line-height: 1.7;
+      text-align: center;
+      max-width: 320px;
+      z-index: 1;
+    }
+    .auth-brand-tip {
+      margin-top: 32px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 18px 22px;
+      z-index: 1;
+      max-width: 340px;
+      width: 100%;
+    }
+    .auth-brand-tip p { font-size: 14px; opacity: 0.9; margin: 0; line-height: 1.6; }
+
+    .auth-form-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+    }
+    .auth-card { width: 100%; max-width: 420px; }
+    .auth-card-header { text-align: center; margin-bottom: 32px; }
+    .auth-card-header h2 { font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+    .auth-card-header p { color: #64748b; font-size: 15px; }
+    .auth-mobile-display {
+      background: #f0fdf4;
+      border: 2px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: #166534;
+      font-weight: 600;
+    }
+    .auth-mobile-display span { font-size: 18px; font-weight: 800; letter-spacing: 1px; }
+    .dev-otp-banner {
+      background: #fef9c3;
+      border: 2px solid #fde047;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #713f12;
+      text-align: center;
+    }
+    .dev-otp-banner strong { font-size: 20px; color: #92400e; display: block; margin-bottom: 4px; }
+    .auth-form-group { margin-bottom: 20px; }
+    .auth-form-group label { display: block; font-weight: 600; font-size: 14px; color: #334155; margin-bottom: 8px; }
+    .otp-input {
+      width: 100%;
+      padding: 18px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 12px;
+      background: white;
+      color: #0f172a;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+    .otp-input:focus {
+      outline: none;
+      border-color: #1c8d34;
+      box-shadow: 0 0 0 4px rgba(28,141,52,0.1);
+    }
+    .auth-btn-row { display: flex; gap: 12px; margin-top: 8px; }
+    .auth-submit-btn {
+      flex: 1;
+      padding: 15px;
+      background: linear-gradient(135deg, #1c8d34, #0d3a16);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .auth-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(28,141,52,0.35);
+    }
+    .auth-resend-btn {
+      padding: 15px 20px;
+      background: white;
+      color: #1c8d34;
+      border: 2px solid #1c8d34;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .auth-resend-btn:hover { background: #f0fdf4; }
+    .auth-resend-btn:disabled, .auth-submit-btn:disabled { opacity: 0.7; transform: none; cursor: not-allowed; }
+    .auth-back-link { text-align: center; margin-top: 20px; font-size: 14px; color: #64748b; }
+    .auth-back-link a { color: #1c8d34; font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+      .auth-brand { padding: 32px 24px; min-height: auto; }
+      .auth-brand-logo { margin-bottom: 16px; }
+      .auth-brand-logo img { height: 40px; }
+      .auth-brand-logo span { font-size: 24px; }
+      .auth-brand-otp-icon { width: 70px; height: 70px; font-size: 32px; margin-bottom: 16px; }
+      .auth-brand h2 { font-size: 18px; margin-bottom: 8px; }
+      .auth-brand p { font-size: 13px; }
+      .auth-brand-tip { margin-top: 16px; padding: 12px 16px; }
+      .auth-form-side { padding: 32px 20px; }
+      .auth-card-header { margin-bottom: 20px; }
+      .auth-card-header h2 { font-size: 22px; }
+      .otp-input { font-size: 22px; letter-spacing: 8px; padding: 14px; }
+      .auth-btn-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body class="verify-otp-page">
+
+<div class="auth-wrapper">
+  <!-- LEFT: Brand Panel -->
+  <div class="auth-brand">
+    <div class="auth-brand-logo">
+      <img src="/images/logo.png" alt="JD Mart">
+      <span>JD <em>Mart</em></span>
+    </div>
+    <div class="auth-brand-otp-icon"></div>
+    <h2><%= lang === 'mr' ? 'OTP तपासणी' : 'OTP Verification' %></h2>
+    <p><%= lang === 'mr' ? 'तुमच्या मोबाईलवर पाठवलेला OTP टाका आणि लॉगिन करा.' : 'Enter the OTP sent to your mobile number to verify your identity.' %></p>
+    <div class="auth-brand-tip">
+      <p>
+        <%= lang === 'mr'
+          ? ' OTP 5 मिनिटांसाठी वैध आहे. OTP न आल्यास "पुन्हा पाठवा" बटण दाबा.'
+          : ' OTP is valid for 5 minutes. If you did not receive it, click Resend OTP.' %>
+      </p>
+    </div>
+  </div>
+
+  <!-- RIGHT: Form Panel -->
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h2><%= __('verifyOtp') %></h2>
+        <p><%= lang === 'mr' ? 'खालील नंबरवर OTP पाठवला आहे' : 'OTP sent to' %></p>
+      </div>
+
+      <div class="auth-mobile-display">
+         <span><%= mobile %></span>
+      </div>
+
+      <div id="devOtpBanner" class="dev-otp-banner" style="display:none;">
+        <strong id="devOtpValue"></strong>
+        <%= __('enter_below') %>
+        <div id="smsErrorText" style="margin-top:6px;font-size:12px;color:#92400e;"></div>
+      </div>
+
+      <form id="otpForm">
+        <input type="hidden" id="mobile" value="<%= mobile %>">
+        <input type="hidden" id="role" value="<%= role %>">
+        <input type="hidden" id="name" value="<%= name || '' %>">
+        <input type="hidden" id="location" value="<%= location || '' %>">
+
+        <div class="auth-form-group">
+          <label><%= __('enterOtp') %></label>
+          <input type="text" id="otp" class="otp-input" maxlength="6" placeholder="• • • • • •" required autocomplete="one-time-code">
+        </div>
+
+        <div class="auth-btn-row">
+          <button type="submit" class="auth-submit-btn"><%= __('verifyOtp') %></button>
+          <button type="button" id="resendBtn" class="auth-resend-btn"><%= __('sendOtp') %></button>
+        </div>
+      </form>
+
+      <div class="auth-back-link">
+        <a href="/auth/login">← <%= lang === 'mr' ? 'मागे जा' : 'Back to Login' %></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showSignupSuccess(redirectUrl) {
+    document.querySelector('.auth-form-side').innerHTML = '<div class="auth-card" style="background:#fff;padding:48px 32px;border-radius:24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.08)"><div style="font-size:56px;color:#1c8d34;margin-bottom:16px">✓</div><h2 style="color:#166534;margin-bottom:10px"><%= lang === 'mr' ? 'नोंदणी यशस्वी!' : 'Signup Successful!' %></h2><p style="color:#64748b"><%= lang === 'mr' ? 'आपले खाते तयार झाले आहे. डॅशबोर्डवर जात आहोत...' : 'Your account has been created. Redirecting to your dashboard...' %></p></div>';
+    setTimeout(function () { window.location.href = redirectUrl; }, 1500);
+  }
+
+  (function showDevOtpIfPresent() {
+    const mobile = document.getElementById("mobile").value;
+    const storedMobile = sessionStorage.getItem("devOtpMobile");
+    const storedOtp = sessionStorage.getItem("devOtp");
+    const smsError = sessionStorage.getItem("smsError");
+    if (storedOtp && storedMobile === mobile) {
+      document.getElementById("devOtpValue").textContent = storedOtp;
+      document.getElementById("devOtpBanner").style.display = "block";
+      document.getElementById("otp").value = storedOtp;
+      if (smsError) document.getElementById("smsErrorText").textContent = "<%= __('sms_failed') %>: " + smsError;
+      sessionStorage.removeItem("devOtp");
+      sessionStorage.removeItem("devOtpMobile");
+      sessionStorage.removeItem("smsError");
+    }
+  })();
+
+  document.getElementById("otpForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const mobile = document.getElementById("mobile").value;
+    const role = document.getElementById("role").value;
+    const otp = document.getElementById("otp").value;
+    const name = document.getElementById("name").value || "";
+    const location = document.getElementById("location").value || "";
+    const password = sessionStorage.getItem("signupPassword") || "";
+    const res = await fetch("/auth/verify-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mobile, otp, role, name, location, password })
+    });
+    const data = await res.json();
+    if (data.redirectUrl) {
+      sessionStorage.removeItem("signupPassword");
+      showSignupSuccess(data.redirectUrl);
+    } else {
+      alert(data.message);
+    }
+  });
+
+  (function() {
+    var resendBtn = document.getElementById("resendBtn");
+    if (!resendBtn) return;
+    resendBtn.onclick = async function() {
+      try {
+        resendBtn.disabled = true;
+        resendBtn.textContent = "<%= __('sending') %>";
+        const mobile = document.getElementById("mobile").value;
+        const role = document.getElementById("role").value;
+        const name = document.getElementById("name").value || "";
+        const location = document.getElementById("location").value || "";
+        const res = await fetch("/auth/send-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mobile, role, name, location })
+        });
+        const data = await res.json();
+        if (data && data.devOtp) {
+          sessionStorage.setItem("devOtp", data.devOtp);
+          sessionStorage.setItem("devOtpMobile", mobile);
+          if (data.smsError) sessionStorage.setItem("smsError", data.smsError);
+          document.getElementById("devOtpValue").textContent = data.devOtp;
+          document.getElementById("devOtpBanner").style.display = "block";
+          document.getElementById("otp").value = data.devOtp;
+        }
+        alert(data.message || "<%= __('otp_sent') %>");
+      } catch(e) {
+        alert("<%= __('otp_failed') %>");
+      } finally {
+        resendBtn.disabled = false;
+        resendBtn.textContent = "<%= __('sendOtp') %>";
+      }
+    };
+  })();
+</script>
+<%- include('../partials/footer') %>
+</body>
+</html>

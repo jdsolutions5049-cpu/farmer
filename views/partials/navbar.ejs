@@ -1,0 +1,163 @@
+<header class="site-header">
+  <!-- 1. Header Top Bar -->
+  <div class="header-top">
+    <div class="header-top-left">
+      <span><%= __('welcome_message') %></span>
+    </div>
+    <div class="header-top-right">
+      <a href="/change-language/en"><%= __('english') %></a>
+      <a href="/change-language/mr"><%= __('marathi') %></a>
+      <% if (typeof user !== 'undefined' && user) { %>
+        <a href="/logout"><%= __('logout') %></a>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- 2. Main Header (Logo + Info) -->
+  <div class="header-main">
+    <div class="header-logo">
+      <h1>
+        <a href="/" class="logo-link">
+          <img src="/images/logo.png" alt="JD Mart Logo" class="logo-img">
+          JD <span>Mart</span>
+        </a>
+      </h1>
+    </div>
+
+    <div class="header-info-blocks">
+      <div class="info-block">
+        <div class="info-icon"></div>
+        <div class="info-content">
+          <span class="info-label"><%= __('our_location') %></span>
+          <span class="info-value">
+            <% const showFarmerLocation = typeof currentPage !== 'undefined'
+              && currentPage === 'dashboard'
+              && typeof user !== 'undefined'
+              && user
+              && user.role === 'farmer'
+              && typeof location !== 'undefined'
+              && location
+              && location.district; %>
+            <% if (showFarmerLocation) { %>
+              <% const districtLabelKey = typeof locationLabels !== 'undefined'
+                ? Object.keys(locationLabels.districts).find(key => key.toLowerCase() === String(location.district).toLowerCase())
+                : null; %>
+              <% const navDistrict = typeof lang !== 'undefined' && lang === 'mr' && typeof locationLabels !== 'undefined'
+                ? (locationLabels.districts[location.district] || locationLabels.districts[districtLabelKey] || location.district)
+                : location.district; %>
+              <% const navMandi = location.mandi
+                ? (typeof lang !== 'undefined' && lang === 'mr' && typeof locationLabels !== 'undefined'
+                  ? (locationLabels.mandis[location.mandi] || location.mandi)
+                  : location.mandi)
+                : ''; %>
+              <%= navMandi ? `${navDistrict}, ${navMandi}` : navDistrict %>
+              <button class="btn btn-sm btn-outline-primary ms-2" data-bs-toggle="modal" data-bs-target="#locationModal">
+                <%= __('change') %>
+              </button>
+            <% } else { %>
+              <%= __('maharashtra_india') %>
+            <% } %>
+          </span>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-icon"></div>
+        <div class="info-content">
+          <span class="info-label"><%= __('mail_us') %></span>
+          <span class="info-value"><%= __('support_email') %></span>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-icon"></div>
+        <div class="info-content">
+          <span class="info-label"><%= __('call_us') %></span>
+            <a class="info-value" href="https://wa.me/918308035049?text=Hey%2C%20can%20I%20get%20more%20info%3F" target="_blank" rel="noreferrer"><%= __('phone_number') %> (WhatsApp)</a>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-toggle" id="navToggle">
+      <span>☰</span>
+    </button>
+  </div>
+
+  <!-- 3. Navigation Bar -->
+  <div class="header-nav-container">
+    <div class="header-nav">
+      <nav class="nav-links" id="navLinks">
+        <a href="/" class="<%= typeof currentPage !== 'undefined' && currentPage === 'home' ? 'active' : '' %>"><%= __('home') %></a>
+        <a
+          href="/farmer-stories"
+          class="<%= typeof currentPage !== 'undefined' && currentPage === 'stories' ? 'active' : '' %>"
+          aria-label="<%= __('inspiring_farm_story') %>"
+          title="<%= __('inspiring_farm_story') %>"
+        >
+          <span><%= __('inspiring_farm_story') %></span>
+        </a>
+
+        <% if (typeof user !== 'undefined' && user) { %>
+          <% if (user.role === 'farmer') { %>
+            <a href="/farmer/dashboard" class="<%= typeof currentPage !== 'undefined' && currentPage === 'dashboard' ? 'active' : '' %>"><%= __('dashboard') %></a>
+            <a href="/weather-forecast" class="<%= typeof currentPage !== 'undefined' && currentPage === 'weather' ? 'active' : '' %>"><%= __('weather_forecast') %></a>
+            <a href="/profile"><%= __('profile') %></a>
+          <% } %>
+          <a href="/logout" class="nav-logout-mobile"><%= __('logout') %></a>
+        <% } else { %>
+          <a href="/weather-forecast"><%= __('weather_forecast') %></a>
+          <a href="/auth/login"><%= __('farmer_login') %></a>
+        <% } %>
+
+        <!-- Language switcher — visible only in mobile menu -->
+        <div class="nav-lang-mobile">
+          <a href="/change-language/en" class="nav-lang-btn <%= typeof lang !== 'undefined' && lang === 'en' ? 'active' : '' %>">EN</a>
+          <a href="/change-language/mr" class="nav-lang-btn <%= typeof lang !== 'undefined' && lang === 'mr' ? 'active' : '' %>">मराठी</a>
+        </div>
+      </nav>
+
+      <div class="header-cta">
+        <a href="/auth/login" class="btn-quote">
+          <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+          <%= __('get_started') %>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+<%- include('./flash') %>
+<script>
+  (function() {
+    const navToggle = document.getElementById('navToggle');
+    const siteHeader = document.querySelector('.site-header');
+    const navLinks = document.getElementById('navLinks');
+
+    if (navToggle) {
+      navToggle.addEventListener('click', () => {
+        siteHeader.classList.toggle('is-open');
+        navToggle.innerHTML = siteHeader.classList.contains('is-open') ? '✕' : '☰';
+      });
+    }
+
+    // Close menu when a link is clicked
+    if (navLinks) {
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (siteHeader.classList.contains('is-open')) {
+            siteHeader.classList.remove('is-open');
+            navToggle.innerHTML = '☰';
+          }
+        });
+      });
+    }
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (siteHeader && !siteHeader.contains(e.target) && siteHeader.classList.contains('is-open')) {
+        siteHeader.classList.remove('is-open');
+        navToggle.innerHTML = '☰';
+      }
+    });
+  })();
+</script>

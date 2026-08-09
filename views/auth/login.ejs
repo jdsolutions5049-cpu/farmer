@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= __('login') %> | JD Mart</title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.png">
+  <link rel="stylesheet" href="/css/style.css?v=1.1">
+  <style>
+    .auth-page {
+      min-height: calc(100vh - 120px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background: #f8f6ef;
+    }
+    .auth-card {
+      background: white;
+      width: 100%;
+      max-width: 460px;
+      padding: 48px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+      border: 1px solid #e2e8f0;
+    }
+    .auth-card-header { text-align: center; margin-bottom: 32px; }
+    .auth-card-header h2 { font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+    .auth-card-header p { color: #64748b; font-size: 14px; }
+    .auth-card-header p a { color: #1c8d34; font-weight: 700; text-decoration: none; }
+    .auth-form-group { margin-bottom: 18px; }
+    .auth-form-group label { display: block; font-weight: 600; font-size: 14px; color: #334155; margin-bottom: 7px; }
+    .auth-form-group input,
+    .auth-form-group select {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 15px;
+      background: white;
+      color: #0f172a;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+    .auth-form-group input:focus,
+    .auth-form-group select:focus {
+      outline: none;
+      border-color: #1c8d34;
+      box-shadow: 0 0 0 4px rgba(28,141,52,0.1);
+    }
+    .auth-submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #1c8d34, #0d3a16);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 6px;
+    }
+    .auth-submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(28,141,52,0.3); }
+    .auth-submit-btn:disabled { opacity: 0.7; transform: none; cursor: not-allowed; }
+    .auth-lang-switch { text-align: center; margin-top: 20px; font-size: 13px; color: #94a3b8; }
+    .auth-lang-switch a { color: #64748b; text-decoration: none; font-weight: 600; padding: 4px 8px; border-radius: 6px; }
+    .auth-lang-switch a:hover { background: #f1f5f9; }
+    @media (max-width: 768px) {
+      .auth-page { padding: 20px 16px; align-items: flex-start; }
+      .auth-card { padding: 28px 20px; border-radius: 16px; }
+      .auth-card-header h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<%- include('../partials/navbar') %>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-card-header">
+      <h2><%= __('login') %></h2>
+      <p><%= __('new_user_prompt') %> <a href="/auth/signup"><%= __('signup') %></a></p>
+    </div>
+
+    <form id="loginForm" action="javascript:void(0)">
+      <div class="auth-form-group">
+        <label><%= __('login_method') %></label>
+        <select id="loginMethod">
+          <option value="password"><%= __('login_with_password') %></option>
+          <option value="otp"><%= __('login_with_otp') %></option>
+        </select>
+      </div>
+      <div class="auth-form-group">
+        <label><%= __('mobile') %></label>
+        <input type="text" id="mobile" maxlength="10" placeholder="XXXXXXXXXX" required>
+      </div>
+
+      <input type="hidden" id="role" value="farmer">
+
+      <div class="auth-form-group" id="nameGroup" style="display:none;">
+        <label><%= __('farmer_name') %></label>
+        <input type="text" id="name" placeholder="<%= __('farmer_name_placeholder') %>">
+      </div>
+
+      <div class="auth-form-group" id="passwordGroup">
+        <label><%= __('password') %></label>
+        <input type="password" id="password" placeholder="<%= __('password_placeholder_login') %>">
+      </div>
+
+      <button type="button" id="loginSendOtpBtn" class="auth-submit-btn">
+        <%= __('login_with_password') %>
+      </button>
+    </form>
+
+    <div class="auth-lang-switch">
+      <a href="/change-language/en">English</a> &nbsp;|&nbsp;
+      <a href="/change-language/mr">मराठी</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const I18N = {
+    invalidMobile: "<%= __('invalid_mobile') %>",
+    sending: "<%= __('sending') %>",
+    sendOtp: "<%= __('send_otp') %>",
+    notSignedUp: "<%= __('not_signed_up') %>",
+    otpFailed: "<%= __('otp_failed') %>",
+    serverError: "<%= __('server_error') %>"
+  };
+
+  (function () {
+    const btn = document.getElementById("loginSendOtpBtn");
+    const mobileInput = document.getElementById("mobile");
+    const roleSelect = document.getElementById("role");
+    const nameInput = document.getElementById("name");
+    const nameGroup = document.getElementById("nameGroup");
+    const method = document.getElementById("loginMethod");
+    const passwordGroup = document.getElementById("passwordGroup");
+    const passwordInput = document.getElementById("password");
+
+    function toggleNameField() {
+      const show = roleSelect.value === "farmer";
+      nameGroup.style.display = show ? "" : "none";
+      if (!show) nameInput.value = "";
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const roleFromUrl = params.get("role");
+    if (roleFromUrl === "farmer") roleSelect.value = roleFromUrl;
+    toggleNameField();
+    roleSelect.addEventListener("change", toggleNameField);
+    method.addEventListener("change", function() {
+      const otp = method.value === "otp";
+      passwordGroup.style.display = otp ? "none" : "";
+      btn.textContent = otp ? I18N.sendOtp : "<%= __('login_with_password') %>";
+    });
+
+    btn.onclick = function () {
+      const mobile = mobileInput.value.trim();
+      const role = roleSelect.value;
+      const name = nameInput.value.trim();
+
+      if (method.value === "password") {
+        fetch("/auth/login-password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mobile, password: passwordInput.value }) })
+          .then(res => res.json().then(data => ({ res, data }))).then(({ res, data }) => { if (!res.ok) throw new Error(data.message); window.location.href = data.redirectUrl; })
+          .catch(err => alert(err.message || I18N.serverError)).finally(() => { btn.disabled = false; btn.textContent = "<%= __('login_with_password') %>"; });
+        return;
+      }
+
+      if (!/^[0-9]{10}$/.test(mobile)) { alert(I18N.invalidMobile); return; }
+
+      btn.disabled = true;
+      btn.textContent = I18N.sending;
+
+      fetch("/auth/check-user", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mobile })
+      })
+      .then(res => res.json().then(data => ({ res, data })))
+      .then(({ res, data }) => {
+        if (res.status === 200 && data.exists === false) {
+          alert(I18N.notSignedUp);
+          window.location.href = "/auth/signup?mobile=" + encodeURIComponent(mobile) + "&role=" + encodeURIComponent(role) + "&name=" + encodeURIComponent(name);
+          throw new Error("redirect");
+        }
+        return fetch("/auth/send-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mobile, role, name })
+        });
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.devOtp) sessionStorage.setItem("devOtp", data.devOtp);
+        window.location.href = "/verify-otp?mobile=" + encodeURIComponent(mobile) + "&role=" + encodeURIComponent(role) + "&name=" + encodeURIComponent(name);
+      })
+      .catch(err => {
+        if (err.message !== "redirect") { console.error(err); alert(I18N.serverError); }
+      })
+      .finally(() => { btn.disabled = false; btn.textContent = I18N.sendOtp; });
+    };
+  })();
+</script>
+<%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= __('inspiring_farm_story') %> | JD Mart</title>
+  <link rel="icon" type="images/x-icon" href="/images/logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=2.1">
+  <style>
+    .story-hero {
+      background: linear-gradient(135deg, #1c8d34 0%, #0d3a16 100%);
+      color: white;
+      padding: 120px 20px 180px;
+      text-align: center;
+      margin-bottom: -120px;
+    }
+    .story-hero h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 900;
+      margin-top: 20px;
+      margin-bottom: 0;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 5;
+      letter-spacing: -1px;
+    }
+    .story-hero .badge {
+      position: relative;
+      z-index: 5;
+    }
+    .story-container {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+    .story-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .story-image-box {
+      width: 100%;
+      height: 450px;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .story-date-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px 20px;
+      border-radius: 15px;
+      font-weight: 700;
+      color: #1c8d34;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .story-content {
+      padding: 40px;
+    }
+    .story-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .story-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .story-meta i {
+      color: #1c8d34;
+      font-size: 18px;
+    }
+    .story-title {
+      font-size: clamp(24px, 3vw, 36px);
+      color: #0f172a;
+      margin-bottom: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .story-text {
+      font-size: 19px;
+      line-height: 1.8;
+      color: #334155;
+      margin-bottom: 30px;
+    }
+    .farmer-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+    .farmer-info-card {
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .farmer-info-card i {
+      font-size: 32px;
+      color: #1c8d34;
+      margin-bottom: 10px;
+    }
+    .farmer-info-card .label {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+    .farmer-info-card .value {
+      font-size: 18px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .quote-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border-left: 6px solid #1c8d34;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 30px 0;
+      font-style: italic;
+    }
+    .quote-box p {
+      font-size: 20px;
+      font-weight: 600;
+      color: #064e3b;
+      margin: 0;
+    }
+    .achievement-box {
+      background: #f0fdf4;
+      border-left: 6px solid #1c8d34;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 30px;
+    }
+    .achievement-box h4 {
+      color: #1c8d34;
+      margin-bottom: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    .achievement-box p {
+      font-size: 18px;
+      font-weight: 700;
+      color: #064e3b;
+      margin: 0;
+    }
+    .story-footer {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .btn-inspire {
+      background: #1c8d34;
+      color: white;
+      padding: 15px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      transition: 0.3s;
+    }
+    .btn-inspire:hover {
+      background: #16742a;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(28, 141, 52, 0.3);
+    }
+
+    /* ── Mobile Responsive ── */
+    @media (max-width: 768px) {
+      .story-hero {
+        padding: 60px 16px 100px;
+        margin-bottom: -80px;
+      }
+
+      .story-hero h1 {
+        font-size: clamp(24px, 7vw, 36px);
+        letter-spacing: -0.5px;
+        margin-top: 10px;
+      }
+
+      .story-container {
+        padding: 0 12px;
+        margin-bottom: 40px;
+      }
+
+      .story-card {
+        border-radius: 20px;
+      }
+
+      .story-image-box {
+        height: 220px;
+      }
+
+      .story-date-badge {
+        top: 12px;
+        right: 12px;
+        padding: 7px 14px;
+        font-size: 12px;
+        border-radius: 10px;
+      }
+
+      .story-content {
+        padding: 20px 16px 24px;
+      }
+
+      .story-meta {
+        font-size: 13px;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .story-meta i {
+        font-size: 14px;
+      }
+
+      .story-title {
+        font-size: clamp(18px, 5vw, 24px);
+        margin-bottom: 14px;
+      }
+
+      .farmer-info-para {
+        margin: 16px 0 !important;
+        padding: 14px !important;
+        border-radius: 12px !important;
+      }
+
+      .farmer-info-para p {
+        font-size: 13px !important;
+        line-height: 1.7 !important;
+      }
+
+      .story-text {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+
+      .farmer-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 16px 0;
+      }
+
+      .farmer-info-card {
+        padding: 14px 10px;
+        border-radius: 12px;
+      }
+
+      .farmer-info-card i {
+        font-size: 24px;
+        margin-bottom: 6px;
+      }
+
+      .farmer-info-card .label {
+        font-size: 11px;
+      }
+
+      .farmer-info-card .value {
+        font-size: 15px;
+      }
+
+      .quote-box {
+        padding: 16px;
+        border-radius: 10px;
+        margin: 20px 0;
+      }
+
+      .quote-box p {
+        font-size: 15px;
+      }
+
+      .achievement-box {
+        padding: 16px;
+        border-radius: 10px;
+        margin-top: 16px !important;
+      }
+
+      .achievement-box h4 {
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+
+      .achievement-box p {
+        font-size: 14px;
+      }
+
+      .story-footer {
+        margin-top: 24px;
+      }
+
+      .story-footer p {
+        font-size: 14px;
+        margin-bottom: 16px !important;
+      }
+
+      .btn-inspire {
+        padding: 13px 30px;
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .story-image-box {
+        height: 180px;
+      }
+
+      .farmer-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="<%= lang === 'mr' ? 'lang-mr' : 'lang-en' %>">
+
+<%- include('../partials/navbar', { user, currentPage: 'stories' }) %>
+
+<header class="story-hero">
+  <span class="badge bg-light text-success mb-3 p-2 px-3 rounded-pill fw-bold"><%= __('inspiring_farm_story') %></span>
+  <h1><%= lang === 'mr' ? 'आजची यशोगाथा' : 'Today\'s Success Story' %></h1>
+</header>
+
+<main class="story-container">
+  <article class="story-card">
+    <div class="story-image-box">
+      <img
+        src="<%= story.image %>"
+        alt="<%= story.name[lang] %>"
+        onerror="this.onerror=null; this.src='/images/hero.jpeg';"
+      >
+      <div class="story-date-badge">
+        <%= new Date().toLocaleDateString(lang === 'mr' ? 'mr-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+      </div>
+    </div>
+    
+    <div class="story-content">
+      <div class="story-meta">
+        <span><i class="bi bi-person-circle"></i> <%= story.name[lang] %></span>
+        <span>&bull;</span>
+        <span><i class="bi bi-geo-alt-fill"></i> <%= story.location[lang] %></span>
+      </div>
+      
+      <h2 class="story-title"><%= story.title[lang] %></h2>
+      
+      <div class="farmer-info-para" style="margin: 30px 0; padding: 25px; background: #f8fafc; border-radius: 16px; border: 1px solid #e2e8f0;">
+        <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #334155;">
+          <% if (lang === 'mr') { %>
+            <strong style="color: #1c8d34;">वय:</strong> <%= story.age %> वर्षे • 
+            <strong style="color: #1c8d34;">शेतीचा अनुभव:</strong> <%= story.farmingExperience %> वर्षे • 
+            <strong style="color: #1c8d34;">पिके:</strong> <%= story.crops[lang] %> • 
+            <strong style="color: #1c8d34;">शेतीचे आकार:</strong> <%= story.farmSize[lang] %>
+          <% } else { %>
+            <strong style="color: #1c8d34;">Age:</strong> <%= story.age %> years • 
+            <strong style="color: #1c8d34;">Farming Experience:</strong> <%= story.farmingExperience %> years • 
+            <strong style="color: #1c8d34;">Crops:</strong> <%= story.crops[lang] %> • 
+            <strong style="color: #1c8d34;">Farm Size:</strong> <%= story.farmSize[lang] %>
+          <% } %>
+        </p>
+      </div>
+      
+      <div class="story-text">
+        <%= story.story[lang] %>
+      </div>
+      
+      <div class="achievement-box" style="margin-top: 30px;">
+        <h4><%= lang === 'mr' ? 'शेतीची तपशील' : 'Farming Details' %></h4>
+        <p><%= story.farmingDetails[lang] %></p>
+      </div>
+      
+      <div class="achievement-box" style="margin-top: 30px; background: #fef3c7; border-left-color: #d97706;">
+        <h4 style="color: #92400e;"><%= lang === 'mr' ? 'मुख्य उपलब्धी' : 'Key Achievement' %></h4>
+        <p style="color: #78350f;"><%= story.achievement[lang] %></p>
+      </div>
+    </div>
+  </article>
+
+  <div class="story-footer">
+    <p class="text-muted mb-4"><%= lang === 'mr' ? 'तुम्हालाही तुमची कथा शेअर करायची आहे का?' : 'Want to share your success story too?' %></p>
+    <% 
+      const mailSubject = lang === 'mr' ? 'माझी शेतकरी यशोगाथा शेअर करायची आहे' : 'I want to share my farmer success story';
+      const mailBody = lang === 'mr' ? 'नमस्कार जेडी सोल्यूशन टीम,\n\nमला माझी यशोगाथा जेडी मार्टवर प्रसिद्ध करण्यासाठी शेअर करायची आहे.' : 'Hello JD Solution Team,\n\nI would like to share my success story to be featured on JD Mart.';
+      const mailtoLink = `mailto:Info@jdsolutionss.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+    %>
+    <a href="<%= mailtoLink %>" class="btn-inspire">
+      <%= lang === 'mr' ? 'आमच्याशी संपर्क साधा' : 'Contact Us' %>
+    </a>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>
