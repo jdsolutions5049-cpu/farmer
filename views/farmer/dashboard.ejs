@@ -712,6 +712,14 @@ async function submitSell() {
     return;
   }
 
+  const pickupSource = document.getElementById("pickupSource").value;
+  const latitude = Number(document.getElementById("pickupLatitude").value);
+  const longitude = Number(document.getElementById("pickupLongitude").value);
+  if (pickupSource !== "current_location" || !Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    alert("Please authorize your current location before submitting");
+    return;
+  }
+
   const pickupAddress = {
     addressLine,
     village: document.getElementById("pickupVillage").value.trim(),
@@ -720,9 +728,9 @@ async function submitSell() {
     state: "Maharashtra",
     pincode: document.getElementById("pickupPincode").value.trim(),
     landmark: document.getElementById("pickupLandmark").value.trim(),
-    latitude: document.getElementById("pickupLatitude").value,
-    longitude: document.getElementById("pickupLongitude").value,
-    source: document.getElementById("pickupSource").value
+    latitude,
+    longitude,
+    source: pickupSource
   };
 
   const res = await fetch("/sell-crop", {

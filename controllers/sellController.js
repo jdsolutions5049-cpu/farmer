@@ -71,6 +71,20 @@ exports.sellCrop = async (req, res) => {
       });
     }
 
+    // Pickup addresses must be authorized through the browser's current
+    // location. Do not accept manually typed or fabricated addresses.
+    if (
+      address.source !== "current_location" ||
+      !Number.isFinite(address.latitude) ||
+      !Number.isFinite(address.longitude) ||
+      address.latitude < -90 || address.latitude > 90 ||
+      address.longitude < -180 || address.longitude > 180
+    ) {
+      return res.status(400).json({
+        message: "Please authorize your current location before submitting"
+      });
+    }
+
     const cropRegex = new RegExp(`^${escapeRegex(crop)}$`, "i");
     const priceRecord = await MandiPrice.findOne({
       crop: { $regex: cropRegex },
