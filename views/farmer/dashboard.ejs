@@ -536,17 +536,17 @@ async function saveLocation() {
     return;
   }
 
-  await fetch("/fetch-prices", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ district })
-  }).catch(() => null);
-
-  await fetch("/update-location", {
+  // Save the location before doing any optional price refresh. The price
+  // provider can be slow/unavailable and must not leave this modal stuck.
+  const locationResponse = await fetch("/update-location", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ district, mandi })
   });
+
+  if (!locationResponse.ok) {
+    throw new Error("Unable to update location");
+  }
 
   location.reload();
 }
