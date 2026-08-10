@@ -398,9 +398,10 @@
     <% 
       const mailSubject = lang === 'mr' ? 'माझी शेतकरी यशोगाथा शेअर करायची आहे' : 'I want to share my farmer success story';
       const mailBody = lang === 'mr' ? 'नमस्कार जेडी सोल्यूशन टीम,\n\nमला माझी यशोगाथा जेडी मार्टवर प्रसिद्ध करण्यासाठी शेअर करायची आहे.' : 'Hello JD Solution Team,\n\nI would like to share my success story to be featured on JD Mart.';
-      const mailtoLink = `mailto:Info@jdsolutionss.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+      const whatsappMessage = 'Hello JD Solution Team,\n\nI would like to share my farmer success story/store on JD Mart.\n\nनमस्कार JD Solution टीम,\n\nमला माझी शेतकरी यशोगाथा/माझे स्टोअर JD Mart वर शेअर करायचे आहे.';
+      const whatsappLink = `https://wa.me/918308035049?text=${encodeURIComponent(whatsappMessage)}`;
     %>
-    <a href="<%= mailtoLink %>" class="btn-inspire">
+    <a href="<%= whatsappLink %>" class="btn-inspire" target="_blank" rel="noopener noreferrer">
       <%= lang === 'mr' ? 'आमच्याशी संपर्क साधा' : 'Contact Us' %>
     </a>
   </div>
