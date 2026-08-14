@@ -293,6 +293,8 @@ const fetchAndStoreTodayPricesForDistrict = async district => {
   return records.length;
 };
 
+const MIN_CROPS_PER_MANDI = 10;
+
 /**
  * FARMER DASHBOARD
  */
@@ -337,7 +339,18 @@ exports.renderFarmerDashboard = async (req, res) => {
 
       console.log(`?? Found ${todayRecords.length} price records for district + mandi (Today)`);
 
-      if (todayRecords.length === 0) {
+      // Refresh when the selected mandi has fewer than the requested minimum.
+      // The final allowlist filter below ensures vegetables/unapproved crops
+      // are never shown even if the API returns them.
+      const allowedTodayCropCount = new Set(
+        todayRecords
+          .map(record => String(record.crop || "").toLowerCase().trim())
+          .filter(name => cropCatalog.some(crop => {
+            const configured = crop.crop.toLowerCase();
+            return name === configured || name.includes(configured) || configured.includes(name);
+          }))
+      ).size;
+      if (allowedTodayCropCount < MIN_CROPS_PER_MANDI) {
         try {
           const saved = await fetchAndStoreTodayPricesForDistrict(location.district);
           console.log(`?? Fetched & saved ${saved} records for ${location.district} (Today)`);
@@ -498,7 +511,10 @@ exports.renderFarmerDashboard = async (req, res) => {
           "mustard": "Mustard",
           "safflower": "Safflower",
           "sesamum": "Sesamum",
+          "sesame": "Sesamum",
           "til": "Sesamum",
+          "sunflower": "Sunflower",
+          "barley": "Barley",
           "gur": "Gur",
           "jaggery": "Gur",
           "tamarind": "Tamarind",
@@ -550,6 +566,7 @@ exports.renderFarmerDashboard = async (req, res) => {
         return {
           name: cropName,
           crop: cropName,
+          allowed: Boolean(cropConfig),
           image,
           minPrice: todayRecord?.minPrice || 0,
           maxPrice: todayRecord?.maxPrice || 0,
@@ -565,7 +582,7 @@ exports.renderFarmerDashboard = async (req, res) => {
           yesterdayPrice
         };
       })
-        .filter(crop => crop.modalPrice > 0 || crop.jdPrice > 0)
+        .filter(crop => crop.allowed && (crop.modalPrice > 0 || crop.jdPrice > 0))
         .sort((a, b) => {
           const aHasToday = a.updated === todayFormatted || a.updated === todayFormattedDMY;
           const bHasToday = b.updated === todayFormatted || b.updated === todayFormattedDMY;
