@@ -4,7 +4,7 @@ const { cropLabels, formatCropName } = require("../utils/cropDisplayName");
 const farmerStories = require("../config/farmerStories");
 
 exports.renderHome = (req, res) => {
-  res.render("home", { user: req.session.user || null });
+  res.redirect("/farmer/dashboard");
 };
 
 exports.renderFarmerStories = (req, res) => {

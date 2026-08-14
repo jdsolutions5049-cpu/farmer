@@ -300,7 +300,7 @@ exports.renderFarmerDashboard = async (req, res) => {
 
   // =? LOCATION (SESSION OR DEFAULT)
   const location = getSessionLocation(req);
-  req.session.user.location = location;
+  if (req.session.user) req.session.user.location = location;
 
     const today = new Date();
     const todayFormatted = fmtISO(today);
@@ -611,13 +611,15 @@ exports.renderFarmerDashboard = async (req, res) => {
   const smartMessage = generateSmartMessage(weatherAlert, lang);
 
   // =? FARMER'S SELL REQUESTS (for pickup status)
-  const sellRequests = await SellRequest.find({ farmerId: req.session.user.id })
-    .sort({ createdAt: -1 })
-    .limit(20)
-    .lean();
+  const sellRequests = req.session.user
+    ? await SellRequest.find({ farmerId: req.session.user.id })
+        .sort({ createdAt: -1 })
+        .limit(20)
+        .lean()
+    : [];
 
   res.render("farmer/dashboard", {
-    user: req.session.user,
+    user: req.session.user || null,
     crops: cropsWithPrices,
     sellRequests,
     location,

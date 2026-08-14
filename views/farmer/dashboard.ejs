@@ -181,21 +181,28 @@
     <div class="d-flex align-items-center mb-3">
       <span class="profile-farmer-icon" aria-hidden="true"></span>
       <div class="ms-3">
-        <strong class="d-block"><%= user.name || __('farmer') %></strong>
-        <small class="text-muted"><%= user.mobile %></small>
+        <% if (user) { %>
+          <strong class="d-block"><%= user.name || __('farmer') %></strong>
+          <small class="text-muted"><%= user.mobile %></small>
+        <% } else { %>
+          <strong class="d-block"><%= __('farmer') %></strong>
+          <small class="text-muted">Please log in to view your profile</small>
+        <% } %>
       </div>
     </div>
 
     <div class="list-group list-group-flush">
       <div class="list-group-item px-0 d-flex justify-content-between align-items-center">
         <span><%= __('farmer_details') %></span>
-        <small class="text-muted"><%= user.mobile %> &bull; <%= lang === "mr" ? (locationLabels.districts[location.district] || location.district) : location.district %></small>
+        <small class="text-muted"><%= user ? user.mobile : 'Guest' %> &bull; <%= lang === "mr" ? (locationLabels.districts[location.district] || location.district) : location.district %></small>
       </div>
       <div class="list-group-item px-0 d-flex justify-content-between align-items-center">
         <span><%= __('location_update') %></span>
-        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#locationModal">
-          <%= __('change') %>
-        </button>
+        <% if (user) { %>
+          <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#locationModal"><%= __('change') %></button>
+        <% } else { %>
+          <a class="btn btn-sm btn-outline-primary" href="/auth/login?role=farmer"><%= __('farmer_login') %></a>
+        <% } %>
       </div>
       <div class="list-group-item px-0">
         <span><%= __('help_support') %></span>
@@ -588,6 +595,10 @@ const sellModal = new bootstrap.Modal(
 );
 
 function openSellModal(cropName) {
+  <% if (!user) { %>
+  window.location.href = "/auth/login?role=farmer&next=" + encodeURIComponent(window.location.pathname + window.location.search);
+  return;
+  <% } %>
   document.getElementById("cropName").value = cropName;
   document.getElementById("quantity").value = "";
   document.getElementById("pickupAddressLine").value = "";
